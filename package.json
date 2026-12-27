@@ -1,0 +1,53 @@
+{
+  "name": "mcp-clinic",
+  "version": "0.1.0",
+  "description": "Zero-dependency local clinic for AI agent MCP servers and skills: scan, doctor, token & secret audit, HTML report, profiles, and cross-client sync.",
+  "type": "module",
+  "bin": {
+    "mcp-clinic": "./dist/cli.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "skills",
+    "README.md",
+    "README_CN.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "ai-agents",
+    "claude",
+    "cursor",
+    "windsurf",
+    "vscode",
+    "codex",
+    "gemini-cli",
+    "antigravity",
+    "diagnostics",
+    "audit",
+    "cli"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.3",
+    "vitest": "^2.1.9"
+  }
+}
