@@ -11,6 +11,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Zero Runtime Deps](https://img.shields.io/badge/runtime%20deps-0-success)](package.json)
 [![MCP Native](https://img.shields.io/badge/MCP-native-6f42c1)](https://modelcontextprotocol.io/)
+[![jj-hope/mcp-clinic MCP server](https://glama.ai/mcp/servers/jj-hope/mcp-clinic/badges/score.svg)](https://glama.ai/mcp/servers/jj-hope/mcp-clinic)
 
 [English](README.md) | **简体中文**
 
@@ -72,6 +73,14 @@ npx mcp-clinic audit --probe --html report.html
 npm install -g mcp-clinic
 mcp-clinic --help
 ```
+
+### 在 Glama 在线查看与体验
+
+你也可以在 [Glama 上的 mcp-clinic 主页](https://glama.ai/mcp/servers/jj-hope/mcp-clinic) 浏览全部 5 个工具定义、查看质量评分，或直接使用 MCP Inspector 在线试用：
+
+<a href="https://glama.ai/mcp/servers/jj-hope/mcp-clinic">
+  <img width="380" height="200" src="https://glama.ai/mcp/servers/jj-hope/mcp-clinic/badges/card.svg" alt="mcp-clinic MCP server" />
+</a>
 
 ---
 

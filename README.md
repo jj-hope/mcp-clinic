@@ -11,6 +11,7 @@ Scan drifted configs, probe real health, audit context token bloat & leaked secr
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Zero Runtime Deps](https://img.shields.io/badge/runtime%20deps-0-success)](package.json)
 [![MCP Native](https://img.shields.io/badge/MCP-native-6f42c1)](https://modelcontextprotocol.io/)
+[![jj-hope/mcp-clinic MCP server](https://glama.ai/mcp/servers/jj-hope/mcp-clinic/badges/score.svg)](https://glama.ai/mcp/servers/jj-hope/mcp-clinic)
 
 **English** | [简体中文](README_CN.md)
 
@@ -72,6 +73,14 @@ Or install globally:
 npm install -g mcp-clinic
 mcp-clinic --help
 ```
+
+### Try on Glama
+
+You can also browse `mcp-clinic`'s 5 tools, inspect its quality score, or test it online in your browser using [MCP Inspector on Glama](https://glama.ai/mcp/servers/jj-hope/mcp-clinic):
+
+<a href="https://glama.ai/mcp/servers/jj-hope/mcp-clinic">
+  <img width="380" height="200" src="https://glama.ai/mcp/servers/jj-hope/mcp-clinic/badges/card.svg" alt="mcp-clinic MCP server" />
+</a>
 
 ---
 
