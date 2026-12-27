@@ -17,6 +17,8 @@
 
 </div>
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-jj-hope-mcp-clinic-0d1718c3/badge.svg)](https://www.tensorblock.co/mcp/servers/github-jj-hope-mcp-clinic-0d1718c3)
+
 <p align="center">
   <img src="docs/assets/terminal-preview.png" alt="mcp-clinic 终端输出预览（scan 与 audit）" width="100%" />
 </p>
