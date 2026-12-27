@@ -17,6 +17,8 @@ Scan drifted configs, probe real health, audit context token bloat & leaked secr
 
 </div>
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-jj-hope-mcp-clinic-0d1718c3/badge.svg)](https://www.tensorblock.co/mcp/servers/github-jj-hope-mcp-clinic-0d1718c3)
+
 <p align="center">
   <img src="docs/assets/terminal-preview.png" alt="mcp-clinic CLI terminal preview showing scan and audit output" width="100%" />
 </p>
