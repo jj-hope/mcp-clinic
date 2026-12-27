@@ -4,7 +4,7 @@
   "description": "Zero-dependency local clinic for AI agent MCP servers and skills: scan, doctor, token & secret audit, HTML report, profiles, and cross-client sync.",
   "type": "module",
   "bin": {
-    "mcp-clinic": "./dist/cli.js"
+    "mcp-clinic": "dist/cli.js"
   },
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -43,6 +43,14 @@
     "cli"
   ],
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jj-hope/mcp-clinic.git"
+  },
+  "homepage": "https://github.com/jj-hope/mcp-clinic#readme",
+  "bugs": {
+    "url": "https://github.com/jj-hope/mcp-clinic/issues"
+  },
   "engines": {
     "node": ">=18.0.0"
   },
