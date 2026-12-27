@@ -4,7 +4,7 @@ import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { discoverClient } from "../src/adapters/index.js";
+import { discoverClient, getPrimaryConfigPath } from "../src/adapters/index.js";
 import { auditSecrets, estimateTextTokens, runAudit } from "../src/core/audit.js";
 import { probeServer, runDoctor } from "../src/core/probe.js";
 import { diffProfile, listProfiles, saveProfile, useProfile } from "../src/core/profile.js";
@@ -424,8 +424,8 @@ describe("核心模块 scan / doctor / audit / html / profile / sync", () => {
 
   it("runSync 支持 Cursor -> VS Code、Cursor -> Codex 格式转换、dryRun、备份与 includeSkills", async () => {
     const appData = path.join(homeDir, "AppData", "Roaming");
-    const env = { APPDATA: appData };
-    const opts = { homeDir, cwd: cwdDir, platform: "win32" as const, env, backupDir };
+    const env = { APPDATA: appData, XDG_CONFIG_HOME: path.join(homeDir, ".config") };
+    const opts = { homeDir, cwd: cwdDir, platform: process.platform, env, backupDir };
 
     writeFile(
       path.join(homeDir, ".cursor", "mcp.json"),
@@ -441,7 +441,7 @@ describe("核心模块 scan / doctor / audit / html / profile / sync", () => {
       "---\nname: my-skill\ndescription: synced skill\n---\n"
     );
 
-    const vscodePath = path.join(appData, "Code", "User", "mcp.json");
+    const vscodePath = getPrimaryConfigPath("vscode", opts);
     writeFile(vscodePath, JSON.stringify({ inputs: [], servers: {} }));
 
     // dryRun 零写入

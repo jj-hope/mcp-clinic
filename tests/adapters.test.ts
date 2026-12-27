@@ -116,11 +116,12 @@ describe("8 大客户端路径与发现逻辑", () => {
     expect(CLIENT_IDS).toHaveLength(8);
 
     // Windows 路径检查
-    const winEnv = { APPDATA: path.join(homeDir, "AppData", "Roaming") };
-    const winDesktop = getClientConfigSpec("claude-desktop", { homeDir, cwd: cwdDir, platform: "win32", env: winEnv });
-    const winVscode = getClientConfigSpec("vscode", { homeDir, cwd: cwdDir, platform: "win32", env: winEnv });
+    const winHome = "C:\\Users\\demo";
+    const winEnv = { APPDATA: "C:\\Users\\demo\\AppData\\Roaming" };
+    const winDesktop = getClientConfigSpec("claude-desktop", { homeDir: winHome, cwd: "C:\\repo", platform: "win32", env: winEnv });
+    const winVscode = getClientConfigSpec("vscode", { homeDir: winHome, cwd: "C:\\repo", platform: "win32", env: winEnv });
     expect(winDesktop.configPaths.some((p) => p.includes("Claude") && p.endsWith("claude_desktop_config.json"))).toBe(true);
-    expect(winVscode.configPaths.some((p) => p.includes(path.join("Code", "User", "mcp.json")))).toBe(true);
+    expect(winVscode.configPaths.some((p) => p.includes(path.win32.join("Code", "User", "mcp.json")))).toBe(true);
 
     // macOS 路径检查
     const macDesktop = getClientConfigSpec("claude-desktop", { homeDir, cwd: cwdDir, platform: "darwin", env: {} });
@@ -137,8 +138,8 @@ describe("8 大客户端路径与发现逻辑", () => {
 
   it("在合成 home/cwd 目录下发现全部 8 个客户端的服务与 skills", () => {
     const appData = path.join(homeDir, "AppData", "Roaming");
-    const env = { APPDATA: appData };
-    const opts = { homeDir, cwd: cwdDir, platform: "win32" as const, env };
+    const env = { APPDATA: appData, XDG_CONFIG_HOME: path.join(homeDir, ".config") };
+    const opts = { homeDir, cwd: cwdDir, platform: process.platform, env };
 
     // 1. claude-desktop
     writeFile(
@@ -278,7 +279,12 @@ describe("8 大客户端路径与发现逻辑", () => {
 
   it("VS Code 写入使用 servers 键且保留无关 JSON 键（如 inputs）", () => {
     const appData = path.join(homeDir, "AppData", "Roaming");
-    const opts = { homeDir, cwd: cwdDir, platform: "win32" as const, env: { APPDATA: appData } };
+    const opts = {
+      homeDir,
+      cwd: cwdDir,
+      platform: process.platform,
+      env: { APPDATA: appData, XDG_CONFIG_HOME: path.join(homeDir, ".config") },
+    };
     const targetPath = getPrimaryConfigPath("vscode", opts);
 
     writeFile(
